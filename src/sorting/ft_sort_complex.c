@@ -6,7 +6,7 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:37:45 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/12/03 14:20:27 by spitte           ###   ########.fr       */
+/*   Updated: 2026/12/04 10:42:03 by spitte           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int	bitcheck(int value, int order)
 	int	i;
 
 	i = 1;
-	while (i < order)
+	while (i < order && value != 0)
 	{
 		value = value / 2;
 		i++;
@@ -57,14 +57,13 @@ void	ft_sort_complex(t_data *data)
 	len = ft_stack_size(data->stack_a);
 	order = findorder(data->stack_a);
 	i = 0;
-	printf("%d",order);
 	j  = 0;
 	while (j <= order )
 	{
 		i = 0;
 		while (i < len)
 		{
-			if (!bitcheck(data->stack_a->value, j + 1))
+			if (!bitcheck(data->stack_a->value, j))
 				pb(data);
 			else
 				ra(data);
