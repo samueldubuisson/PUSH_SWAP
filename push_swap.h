@@ -6,7 +6,7 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 01:41:13 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/11/23 02:11:56 by sdubuiss         ###   ########.fr       */
+/*   Updated: 2026/12/04 12:27:43 by spitte           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ typedef struct s_stack
 {
 	int				value;
 	struct s_stack	*next;
+	int				index;
 }	t_stack;
 
 typedef struct s_config

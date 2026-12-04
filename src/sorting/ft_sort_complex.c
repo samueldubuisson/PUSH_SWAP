@@ -6,47 +6,68 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:37:45 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/12/04 10:42:03 by spitte           ###   ########.fr       */
+/*   Updated: 2026/12/04 16:07:30 by spitte           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	bitcheck(int value, int order)
+void	give_index(t_stack *stack)
+{
+	t_stack *current;
+	t_stack *start;
+
+	start = stack;
+	current = stack;
+	while (current)
+	{
+		current->index = 0;
+		while (stack)
+		{
+			if (current->value > stack->value)
+				current->index ++;
+			stack = stack->next;
+		}
+		stack = start;
+		current = current->next;
+	}
+}
+
+int	bitcheck(int index, int order)
 {
 	int	i;
 
 	i = 1;
-	while (i < order && value != 0)
+	while (i < order && index != 0)
 	{
-		value = value / 2;
+		index = index / 2;
 		i++;
 	}
-	return (value % 2);
+	return (index % 2);
 }
 
 int	findorder(t_stack *stack)
 {
 	int order;
-	int value;
+	int index;
 	int pow;
 
 	order = 0;
 	pow = 1;
 	while (stack)
 	{
-		value = stack->value;
-		while (value / pow)
+		index = stack->index;
+		while (index / pow)
 		{
 			order = order + 1;
 			pow = pow * 2;
 		}
+		//ft_printf("index:%d\nvalue:%d\n",stack->index, stack->value);
 		stack = stack->next;
 	}
 	return (order);
 }
 
-#include <stdio.h>
 void	ft_sort_complex(t_data *data)
 {
 	int order;
@@ -55,6 +76,7 @@ void	ft_sort_complex(t_data *data)
 	int len;
 
 	len = ft_stack_size(data->stack_a);
+	give_index(data->stack_a);
 	order = findorder(data->stack_a);
 	i = 0;
 	j  = 0;
@@ -63,7 +85,7 @@ void	ft_sort_complex(t_data *data)
 		i = 0;
 		while (i < len)
 		{
-			if (!bitcheck(data->stack_a->value, j))
+			if (!bitcheck(data->stack_a->index, j))
 				pb(data);
 			else
 				ra(data);
@@ -74,19 +96,3 @@ void	ft_sort_complex(t_data *data)
 		j++;
 	}
 }
-
-/* Pour trouver nombre d'itera(data)tions
- * Pour chaque element de la liste,
- * 	jusqu'a ce que le quotient de sa valeur pa(data)r l'ordre soit egal a zero
- * 		doubler l'ordre
- * 		augmenter nbit
- * 		
- * ensuite, on remet l'ordre a 2
- * Tant que order <= base
- *	 Pour chaque element dans la liste
- *	 	Si le reste pa(data)r l'ordre est egal a 0
- *	 		push b
- *	 	Sinon
- *	 		rotate a
- *Si l'ordre
- */
