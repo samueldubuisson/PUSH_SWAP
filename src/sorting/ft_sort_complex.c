@@ -6,7 +6,7 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:37:45 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/12/04 16:07:30 by spitte           ###   ########.fr       */
+/*   Updated: 2026/12/06 13:06:05 by spitte           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 void	give_index(t_stack *stack)
 {
-	t_stack *current;
-	t_stack *start;
+	t_stack	*current;
+	t_stack	*start;
 
 	start = stack;
 	current = stack;
@@ -33,12 +33,12 @@ void	give_index(t_stack *stack)
 	}
 }
 
-int	bitcheck(int index, int order)
+int	bitcheck(int index, int maxbit)
 {
 	int	i;
 
 	i = 1;
-	while (i < order && index != 0)
+	while (i < maxbit && index != 0)
 	{
 		index = index / 2;
 		i++;
@@ -46,41 +46,40 @@ int	bitcheck(int index, int order)
 	return (index % 2);
 }
 
-int	findorder(t_stack *stack)
+int	findmaxbit(t_stack *stack)
 {
-	int order;
+	int maxbit;
 	int index;
 	int pow;
 
-	order = 0;
+	maxbit = 0;
 	pow = 1;
 	while (stack)
 	{
 		index = stack->index;
 		while (index / pow)
 		{
-			order = order + 1;
+			maxbit = maxbit + 1;
 			pow = pow * 2;
 		}
-		//ft_printf("index:%d\nvalue:%d\n",stack->index, stack->value);
 		stack = stack->next;
 	}
-	return (order);
+	return (maxbit);
 }
 
 void	ft_sort_complex(t_data *data)
 {
-	int order;
+	int maxbit;
 	int i;
 	int j;
 	int len;
 
 	len = ft_stack_size(data->stack_a);
 	give_index(data->stack_a);
-	order = findorder(data->stack_a);
+	maxbit = findmaxbit(data->stack_a);
 	i = 0;
-	j  = 0;
-	while (j <= order )
+	j  = 1;
+	while (j <= maxbit )
 	{
 		i = 0;
 		while (i < len)
@@ -91,7 +90,7 @@ void	ft_sort_complex(t_data *data)
 				ra(data);
 			i++;
 		}
-		while (i-- > 0)
+		while (data->stack_b)
 			pa(data);
 		j++;
 	}
