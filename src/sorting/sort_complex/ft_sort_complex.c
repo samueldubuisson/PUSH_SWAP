@@ -6,45 +6,92 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:37:45 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/11/24 17:42:45 by spitte           ###   ########.fr       */
+/*   Updated: 2026/12/06 13:06:05 by spitte           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_sort_complex(t_data *data)
+void	give_index(t_stack *stack)
 {
-	int order;
-	int base;
-	int nbit;
+	t_stack	*current;
+	t_stack	*start;
 
-	nbit = 1;
-	order = 2;
-	base = 2;
-	while (data->stack_a)
+	start = stack;
+	current = stack;
+	while (current)
 	{
-		while (data->stack_a->value / order != 0)
+		current->index = 0;
+		while (stack)
 		{
-			order = order * 2;
-			nbit ++;
+			if (current->value > stack->value)
+				current->index ++;
+			stack = stack->next;
 		}
-		data = data->stack_a->next;
+		stack = start;
+		current = current->next;
 	}
-
 }
 
-/* Pour trouver nombre d'iterations
- * Pour chaque element de la liste,
- * 	jusqu'a ce que le quotient de sa valeur par l'ordre soit egal a zero
- * 		doubler l'ordre
- * 		augmenter nbit
- * 		
- * ensuite, on remet l'ordre a 2
- * Tant que order <= base
- *	 Pour chaque element dans la liste
- *	 	Si le reste par l'ordre est egal a 0
- *	 		push b
- *	 	Sinon
- *	 		rotate a
- *      
- *     /
+int	bitcheck(int index, int maxbit)
+{
+	int	i;
+
+	i = 1;
+	while (i < maxbit && index != 0)
+	{
+		index = index / 2;
+		i++;
+	}
+	return (index % 2);
+}
+
+int	findmaxbit(t_stack *stack)
+{
+	int maxbit;
+	int index;
+	int pow;
+
+	maxbit = 0;
+	pow = 1;
+	while (stack)
+	{
+		index = stack->index;
+		while (index / pow)
+		{
+			maxbit = maxbit + 1;
+			pow = pow * 2;
+		}
+		stack = stack->next;
+	}
+	return (maxbit);
+}
+
+void	ft_sort_complex(t_data *data)
+{
+	int maxbit;
+	int i;
+	int j;
+	int len;
+
+	len = ft_stack_size(data->stack_a);
+	give_index(data->stack_a);
+	maxbit = findmaxbit(data->stack_a);
+	i = 0;
+	j  = 1;
+	while (j <= maxbit )
+	{
+		i = 0;
+		while (i < len)
+		{
+			if (!bitcheck(data->stack_a->index, j))
+				pb(data);
+			else
+				ra(data);
+			i++;
+		}
+		while (data->stack_b)
+			pa(data);
+		j++;
+	}
+}
