@@ -6,7 +6,7 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:37:45 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/12/06 13:06:05 by spitte           ###   ########.fr       */
+/*   Updated: 2026/12/06 14:08:55 by spitte           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,6 +92,8 @@ void	ft_sort_complex(t_data *data)
 		}
 		while (data->stack_b)
 			pa(data);
+		if (is_sorted(data->stack_a))
+			return ;
 		j++;
 	}
 }

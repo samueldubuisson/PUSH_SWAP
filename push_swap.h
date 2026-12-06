@@ -6,7 +6,7 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 01:41:13 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/12/06 13:32:21 by sdubuiss         ###   ########.fr       */
+/*   Updated: 2026/12/06 14:09:41 by spitte           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,5 +129,6 @@ void		ft_sort_two(t_data *data);
 void		ft_sort_three(t_data *data);
 void		ft_sort_four(t_data *data);
 void		ft_sort_five(t_data *data);
+int	is_sorted(t_stack *a);
 
 #endif
