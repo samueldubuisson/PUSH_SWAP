@@ -6,7 +6,7 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:35:20 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/12/06 11:29:45 by sdubuiss         ###   ########.fr       */
+/*   Updated: 2026/12/08 11:12:03 by spitte           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,4 +53,25 @@ int	is_sorted(t_stack *a)
 		a = a->next;
 	}
 	return (1);
+}
+
+void	give_index(t_stack *stack)
+{
+	t_stack	*current;
+	t_stack	*start;
+
+	start = stack;
+	current = stack;
+	while (current)
+	{
+		current->index = 0;
+		while (stack)
+		{
+			if (current->value > stack->value)
+				current->index ++;
+			stack = stack->next;
+		}
+		stack = start;
+		current = current->next;
+	}
 }

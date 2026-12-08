@@ -6,34 +6,13 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:37:45 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/12/08 10:07:42 by spitte           ###   ########.fr       */
+/*   Updated: 2026/12/08 11:12:19 by spitte           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	give_index(t_stack *stack)
-{
-	t_stack	*current;
-	t_stack	*start;
-
-	start = stack;
-	current = stack;
-	while (current)
-	{
-		current->index = 0;
-		while (stack)
-		{
-			if (current->value > stack->value)
-				current->index ++;
-			stack = stack->next;
-		}
-		stack = start;
-		current = current->next;
-	}
-}
-
-int	bitcheck(int index, int maxbit)
+static int	bitcheck(int index, int maxbit)
 {
 	int	i;
 
