@@ -1,14 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
+/*                                                        :::      ::::::::   */
 /*   ft_sort_simple.c                                   :+:      :+:    :+:   */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/19 22:08:12 by username         #+#    #+#              */
-/*   Updated: 2026/12/08 13:21:42 by sdubuiss         ###   ########.fr       */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/08 14:22:24 by sdubuiss          #+#    #+#             */
+/*   Updated: 2026/12/08 14:23:02 by sdubuiss         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+
 
 #include "push_swap.h"
 
@@ -89,8 +91,6 @@ void	ft_sort_simple(t_data *data)
 
 	pb(data);
 	pb(data);
-	if (data->stack_b->value < data->stack_b->next->value)
-		sb(data);
 	while (data->stack_a)
 	{
 		c = ft_find_best_candidate(data);
