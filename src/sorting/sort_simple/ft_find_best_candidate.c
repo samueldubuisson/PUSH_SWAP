@@ -6,31 +6,11 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 19:19:58 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/11/23 01:05:59 by sdubuiss         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:28:35 by sdubuiss         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-void	ft_rotate_to_position_a(t_data *data, int pos)
-{
-	int	size;
-	int	rotate;
-
-	size = ft_stack_size(data->stack_a);
-	if (pos > size / 2)
-	{
-		rotate = size - pos;
-		while (rotate--)
-			rra(data);
-	}
-	else
-	{
-		rotate = pos;
-		while (rotate--)
-			ra(data);
-	}
-}
 
 static int	ft_calculate_rotation_cost(int size, int pos)
 {

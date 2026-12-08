@@ -1,14 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
+/*                                                        :::      ::::::::   */
 /*   ft_sort_simple.c                                   :+:      :+:    :+:   */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/19 22:08:12 by username         #+#    #+#              */
-/*   Updated: 2026/11/23 01:37:10 by sdubuiss         ###   ########.fr       */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/08 14:22:24 by sdubuiss          #+#    #+#             */
+/*   Updated: 2026/12/08 14:23:02 by sdubuiss         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+
 
 #include "push_swap.h"
 
@@ -28,7 +30,7 @@ int	ft_find_insert_position(t_stack *stack, int value)
 		if (!next)
 			next = stack;
 		if (current->value > value && value > next->value)
-			return (i + 1);
+			return ((i + 1) % size);
 		if (current->value < next->value
 			&& (value < current->value || value > next->value))
 			return ((i + 1) % size);
@@ -89,8 +91,6 @@ void	ft_sort_simple(t_data *data)
 
 	pb(data);
 	pb(data);
-	if (data->stack_b->value < data->stack_b->next->value)
-		sb(data);
 	while (data->stack_a)
 	{
 		c = ft_find_best_candidate(data);

@@ -6,48 +6,54 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:37:45 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/12/08 11:12:19 by spitte           ###   ########.fr       */
+/*   Updated: 2026/12/08 14:59:09 by sdubuiss         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	bitcheck(int index, int maxbit)
+static void	split_a(t_data *data, int div)
 {
-	int	i;
+	int	len;
 
-	i = 1;
-	while (i < maxbit && index != 0)
+	len = ft_stack_size(data->stack_a);
+	while (len--)
 	{
-		index = index / 2;
-		i++;
+		if ((data->stack_a->index / div) % 2 == 1)
+			ra(data);
+		else
+			pb(data);
 	}
-	return (index % 2);
+}
+
+static void	split_b(t_data *data, int div, int max)
+{
+	int	len;
+
+	len = ft_stack_size(data->stack_b);
+	while (len--)
+	{
+		if (div > max || (data->stack_b->index / div) % 2 == 1)
+			pa(data);
+		else
+			rb(data);
+	}
 }
 
 void	ft_sort_complex(t_data *data)
 {
-	int	i;
-	int	j;
-	int	len;
+	int	max;
+	int	div;
 
-	len = ft_stack_size(data->stack_a);
+	if (is_sorted(data->stack_a))
+		return ;
+	max = ft_stack_size(data->stack_a) - 1;
 	give_index(data->stack_a);
-	i = 0;
-	j = 1;
-	while (!is_sorted(data->stack_a))
+	div = 1;
+	while (div <= max)
 	{
-		i = 0;
-		while (i < len)
-		{
-			if (!bitcheck(data->stack_a->index, j))
-				pb(data);
-			else
-				ra(data);
-			i++;
-		}
-		while (data->stack_b)
-			pa(data);
-		j++;
+		split_a(data, div);
+		div = div * 2;
+		split_b(data, div, max);
 	}
 }
