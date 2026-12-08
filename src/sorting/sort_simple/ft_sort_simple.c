@@ -6,7 +6,7 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/19 22:08:12 by username         #+#    #+#              */
-/*   Updated: 2026/11/23 01:37:10 by sdubuiss         ###   ########.fr       */
+/*   Updated: 2026/12/08 13:21:42 by sdubuiss         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int	ft_find_insert_position(t_stack *stack, int value)
 		if (!next)
 			next = stack;
 		if (current->value > value && value > next->value)
-			return (i + 1);
+			return ((i + 1) % size);
 		if (current->value < next->value
 			&& (value < current->value || value > next->value))
 			return ((i + 1) % size);

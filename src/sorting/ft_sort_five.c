@@ -6,24 +6,36 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 00:05:10 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/11/26 00:20:51 by sdubuiss         ###   ########.fr       */
+/*   Updated: 2026/12/08 13:50:04 by sdubuiss         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_find_min(t_stack *stack)
+static void	ft_push_min(t_data *data)
 {
-	int	min;
+	t_stack	*current;
+	int		min;
+	int		pos;
+	int		size;
 
-	min = stack->value;
-	while (stack)
+	min = ft_find_min(data->stack_a);
+	current = data->stack_a;
+	pos = 0;
+	while (current->value != min)
 	{
-		if (stack->value < min)
-			min = stack->value;
-		stack = stack->next;
+		current = current->next;
+		pos++;
 	}
-	return (min);
+	size = ft_stack_size(data->stack_a);
+	while (data->stack_a->value != min)
+	{
+		if (pos <= size / 2)
+			ra(data);
+		else
+			rra(data);
+	}
+	pb(data);
 }
 
 void	ft_sort_two(t_data *data)
@@ -61,29 +73,14 @@ void	ft_sort_three(t_data *data)
 
 void	ft_sort_four(t_data *data)
 {
-	int	min;
-
-	min = ft_find_min(data->stack_a);
-	while (data->stack_a->value != min)
-		ra(data);
-	pb(data);
+	ft_push_min(data);
 	ft_sort_three(data);
 	pa(data);
 }
 
 void	ft_sort_five(t_data *data)
 {
-	int	min;
-
-	min = ft_find_min(data->stack_a);
-	while (data->stack_a->value != min)
-		ra(data);
-	pb(data);
-	min = ft_find_min(data->stack_a);
-	while (data->stack_a->value != min)
-		ra(data);
-	pb(data);
-	ft_sort_three(data);
-	pa(data);
+	ft_push_min(data);
+	ft_sort_four(data);
 	pa(data);
 }
