@@ -6,36 +6,31 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 08:10:22 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/11/17 13:45:21 by sdubuiss         ###   ########.fr       */
+/*   Updated: 2026/12/08 09:12:20 by sdubuiss         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static char	*ft_skip_prefix_two(char *str)
+static char	*ft_skip_prefix(char *str)
 {
-	int	negative;
-
-	negative = (*str == '-');
 	if (*str == '+' || *str == '-')
 		str++;
 	while (*str == '0')
 		str++;
-	if (!*str)
-		return ("0");
-	if (negative)
-	{
-		*(str - 1) = '-';
-		return (str - 1);
-	}
 	return (str);
 }
 
 static int	ft_compare_numbers(char *a, char *b)
 {
-	a = ft_skip_prefix_two(a);
-	b = ft_skip_prefix_two(b);
-	return (ft_strcmp(a, b) == 0);
+	char	*digits_a;
+	char	*digits_b;
+
+	digits_a = ft_skip_prefix(a);
+	digits_b = ft_skip_prefix(b);
+	if (ft_strcmp(digits_a, digits_b) != 0)
+		return (0);
+	return (!*digits_a || (*a == '-') == (*b == '-'));
 }
 
 static int	ft_check_current(char ***numbers, int i, int j)

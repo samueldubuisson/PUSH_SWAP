@@ -6,7 +6,7 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:35:20 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/12/06 11:29:45 by sdubuiss         ###   ########.fr       */
+/*   Updated: 2026/12/08 07:52:51 by sdubuiss         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,4 +53,9 @@ int	is_sorted(t_stack *a)
 		a = a->next;
 	}
 	return (1);
+}
+
+void	ft_init_struct(t_data *data)
+{
+	ft_bzero(data, sizeof(t_data));
 }

@@ -23,7 +23,6 @@ SRCS = src/main.c\
 	src/operations/instructions/rrb.c\
 	src/operations/instructions/rrr.c\
 	src/parsing/ft_fill_stack.c\
-	src/parsing/ft_init_struct.c\
 	src/parsing/ft_parse_arguments.c\
 	src/parsing/ft_parse_numbers.c\
 	src/parsing/ft_check_duplicates.c\
