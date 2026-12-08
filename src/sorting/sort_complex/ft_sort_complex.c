@@ -6,7 +6,7 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:37:45 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/12/06 14:08:55 by spitte           ###   ########.fr       */
+/*   Updated: 2026/12/08 10:07:42 by spitte           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,40 +46,17 @@ int	bitcheck(int index, int maxbit)
 	return (index % 2);
 }
 
-int	findmaxbit(t_stack *stack)
-{
-	int maxbit;
-	int index;
-	int pow;
-
-	maxbit = 0;
-	pow = 1;
-	while (stack)
-	{
-		index = stack->index;
-		while (index / pow)
-		{
-			maxbit = maxbit + 1;
-			pow = pow * 2;
-		}
-		stack = stack->next;
-	}
-	return (maxbit);
-}
-
 void	ft_sort_complex(t_data *data)
 {
-	int maxbit;
-	int i;
-	int j;
-	int len;
+	int	i;
+	int	j;
+	int	len;
 
 	len = ft_stack_size(data->stack_a);
 	give_index(data->stack_a);
-	maxbit = findmaxbit(data->stack_a);
 	i = 0;
-	j  = 1;
-	while (j <= maxbit )
+	j = 1;
+	while (!is_sorted(data->stack_a))
 	{
 		i = 0;
 		while (i < len)
@@ -92,8 +69,6 @@ void	ft_sort_complex(t_data *data)
 		}
 		while (data->stack_b)
 			pa(data);
-		if (is_sorted(data->stack_a))
-			return ;
 		j++;
 	}
 }
