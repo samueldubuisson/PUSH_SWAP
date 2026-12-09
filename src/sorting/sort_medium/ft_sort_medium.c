@@ -6,7 +6,7 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:29:42 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/12/08 17:17:48 by spitte           ###   ########.fr       */
+/*   Updated: 2026/12/09 11:40:43 by sdubuiss         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,46 @@ static int	size_chunks(int len)
 	return (size);
 }
 
+static int	chunk_pos(t_stack *a, int limit, int *from_bottom)
+{
+	int	i;
+	int	top;
+	int	last;
+	int	len;
+
+	i = 0;
+	top = -1;
+	last = -1;
+	len = ft_stack_size(a);
+	while (a)
+	{
+		if (a->index < limit)
+		{
+			if (top < 0)
+				top = i;
+			last = i;
+		}
+		a = a->next;
+		i++;
+	}
+	*from_bottom = len - last;
+	return (top);
+}
+
+static void	bring_chunk_top(t_data *data, int limit)
+{
+	int	top;
+	int	from_bottom;
+
+	top = chunk_pos(data->stack_a, limit, &from_bottom);
+	if (top <= from_bottom)
+		while (top-- > 0)
+			ra(data);
+	else
+		while (from_bottom-- > 0)
+			rra(data);
+}
+
 static void	push_chunks(t_data *data, int size)
 {
 	int	limit;
@@ -31,96 +71,25 @@ static void	push_chunks(t_data *data, int size)
 	pushed = 0;
 	while (data->stack_a)
 	{
-		if (data->stack_a->index < limit)
-		{
-			pushed++;
-			pb(data);
-			if (pushed == limit)
-				limit += size;
-		
-		}
-		else
-			ra(data);
-	}
-}
-			
-#include <stdio.h>
-/* Tant que stack_b n'est pas vide
- Si le nombre du haut a l'indice correspondant a j
-	 Pour chaque chunk: 
-	 tant que ce chunk n'est pas vide
-	 	Trouver plus petit nombre qui doit etre dans ce chunk
-	 	Trouver a quelle distance il est du bas
-	 	Trouver plus grand nombre qui doit etre dans ce chunk
-	 	Trouver a quelle distance il est du haut
-	 	SI le plus petit est plus proche de la fin que du debut
-	 		je le met a la fin du chunk
-	      SINON 
-	      	ra (je retiens le que j'ai fait ra
-	 	Sinon
- */
-int	was_rolled(int n, int *array, int nb_rolled)
-{
-	int	i;
-
-	i = 0;
-	while (i < nb_rolled)
-	{
-		if (array[i] == n)
-			return(1);
-		i++;
-	}
-	return (0);
-}
-
-static void	sort_chunk(t_data *data, int min, int max)
-{
-	int	nb_rolled;
-	int	*rolled;
-	int	i;
-
-	nb_rolled = 0;
-	rolled = malloc(sizeof(int) * (max - min + 1));
-	i = 0;
-	while (min != max)
-	{
-		if (data->stack_b->index == max)
-		{
-			//printf("pushed index: %d\n",data->stack_b->index);
-			pa(data);
-			max --;
-			if (was_rolled(max, rolled, nb_rolled))
-			{
-				while (data->stack_b->index != max)
-					rrb(data);
-			}
-		}
-		else
-		{
-			rolled[i]  = data->stack_b->index;
-			nb_rolled++;
+		bring_chunk_top(data, limit);
+		pb(data);
+		pushed++;
+		if (data->stack_b->index < limit - size / 2)
 			rb(data);
-		}
+		if (pushed == limit)
+			limit += size;
 	}
-	free(rolled);
 }
-	
+
 void	ft_sort_medium(t_data *data)
 {
 	int	size;
 	int	len;
-	int	i;
 
 	len = ft_stack_size(data->stack_a);
 	give_index(data->stack_a);
 	size = size_chunks(len);
-	push_chunks(data, size);	
-	sort_chunk(data,size*size -1 , len - 1);
-	//i = len != size*size;
-	i = 0;
-	while (i < size)
-	{
-		sort_chunk(data, size*(size - i - 1) -1 , size*(size -i)-1);
-		i++;
-	}
+	push_chunks(data, size);
+	while (len--)
+		push_back_max(data, len);
 }

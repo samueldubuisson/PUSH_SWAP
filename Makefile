@@ -43,6 +43,7 @@ SRCS = src/main.c\
 	src/parsing/ft_parse_input.c\
 	src/sorting/ft_sort_five.c\
 	src/sorting/ft_find_min.c\
+	src/sorting/sort_medium/ft_push_back.c\
 
 BONUS_SRCS = bonus/main.c\
 		bonus/ft_checker.c\
