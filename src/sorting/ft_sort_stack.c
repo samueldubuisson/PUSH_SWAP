@@ -6,7 +6,7 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 17:56:21 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/12/09 09:19:00 by sdubuiss         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:45:54 by sdubuiss         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,8 @@ static int	ft_sort_small(t_data *data)
 	size = ft_stack_size(data->stack_a);
 	if (size <= 1)
 		return (1);
+	if (size > 5)
+		return (0);
 	data->stats.strategy = "simple";
 	if (size == 2)
 		ft_sort_two(data);
@@ -45,10 +47,8 @@ static int	ft_sort_small(t_data *data)
 		ft_sort_three(data);
 	else if (size == 4)
 		ft_sort_four(data);
-	else if (size == 5)
+	else 
 		ft_sort_five(data);
-	else
-		return (0);
 	return (1);
 }
 

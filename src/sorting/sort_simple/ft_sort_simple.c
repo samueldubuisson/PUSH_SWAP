@@ -6,37 +6,11 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:22:24 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/12/09 12:06:53 by sdubuiss         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:15:02 by sdubuiss         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-int	ft_find_insert_position(t_stack *stack, int value)
-{
-	t_stack	*current;
-	t_stack	*next;
-	int		i;
-	int		size;
-
-	size = ft_stack_size(stack);
-	current = stack;
-	i = 0;
-	while (i < size)
-	{
-		next = current->next;
-		if (!next)
-			next = stack;
-		if (current->value > value && value > next->value)
-			return ((i + 1) % size);
-		if (current->value < next->value
-			&& (value < current->value || value > next->value))
-			return ((i + 1) % size);
-		current = current->next;
-		i++;
-	}
-	return (0);
-}
 
 static void	ft_rotate_to_position_b(t_data *data, int pos)
 {

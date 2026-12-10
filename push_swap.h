@@ -6,7 +6,7 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 01:41:13 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/12/09 12:08:21 by sdubuiss         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:21:48 by sdubuiss         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,7 +119,6 @@ float		ft_compute_disorder(t_stack *stack_a);
 void		ft_sort_simple(t_data *data);
 void		ft_sort_medium(t_data *data);
 void		ft_sort_complex(t_data *data);
-int			ft_find_insert_position(t_stack *stack, int value);
 void		ft_rotate_both(t_data *data, int pos_a, int pos_b);
 t_rotation	ft_calculate_rotation(t_data *data, int pos_a, int pos_b);
 t_candidate	ft_find_best_candidate(t_data *data);
@@ -133,5 +132,6 @@ void		give_index(t_stack *stack);
 int			ft_find_min(t_stack *stack);
 int			get_pos(t_stack *stack, int index);
 void		push_back_max(t_data *data, int max);
+int		ft_find_insert_position(t_stack *stack, int value);
 
 #endif
