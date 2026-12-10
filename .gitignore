@@ -4,3 +4,9 @@ push_swap
 intra-uuid-*/
 *.swp
 checker_linux
+42P_S-TESTER/
+explain_sort/
+medium_100.txt
+medium_500.txt
+test_100.txt
+test_500.txt

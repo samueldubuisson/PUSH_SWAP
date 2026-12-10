@@ -6,7 +6,7 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 01:41:13 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/12/09 16:21:48 by sdubuiss         ###   ########.fr       */
+/*   Updated: 2026/12/10 18:16:05 by sdubuiss         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -132,6 +132,6 @@ void		give_index(t_stack *stack);
 int			ft_find_min(t_stack *stack);
 int			get_pos(t_stack *stack, int index);
 void		push_back_max(t_data *data, int max);
-int		ft_find_insert_position(t_stack *stack, int value);
+int			ft_find_insert_position(t_stack *stack, int value);
 
 #endif
