@@ -6,11 +6,37 @@
 /*   By: sdubuiss <sdubuiss@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 19:19:58 by sdubuiss          #+#    #+#             */
-/*   Updated: 2026/12/08 14:28:35 by sdubuiss         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:21:40 by sdubuiss         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+int	ft_find_insert_position(t_stack *stack, int value)
+{
+	t_stack	*current;
+	t_stack	*next;
+	int		i;
+	int		size;
+
+	size = ft_stack_size(stack);
+	current = stack;
+	i = 0;
+	while (i < size)
+	{
+		next = current->next;
+		if (!next)
+			next = stack;
+		if (current->value > value && value > next->value)
+			return ((i + 1) % size);
+		if (current->value < next->value
+			&& (value < current->value || value > next->value))
+			return ((i + 1) % size);
+		current = current->next;
+		i++;
+	}
+	return (0);
+}
 
 static int	ft_calculate_rotation_cost(int size, int pos)
 {
