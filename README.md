@@ -3,6 +3,8 @@
 ## Description
 ### Goal
 The aim of this project is to create a function efficiently sorting a list of numbers, received as arguments, into a stack ordered from smallest to largest.
+### Behavior
+By default, push_swap display each basic instruction (see below) used to sort the list, each followed by a newline.
 ### Restrictions
 The numbers are read from the arguments and first put in a single stack (which functions as a chained list). We have at our disposal  a second, initially empty stack. We are allowed only the following operations:
 
@@ -44,15 +46,48 @@ The idea is to start by dividing the start into chunks corresponding to value in
  - Otherwise, we put it at the bottom of stack b. This sorting helps us access elements more quickly than if we simply put chunks on top of each-other.
 3. We now have an empty stack a, and a stack b with chunks ordered from the one with biggest values to the one with smaller values, but not internaly sorted. At this point, we simply look for the biggest element of stack b (which will be near the top if its in the top half of its chunk and near the bottom otherwise), then find the shortest path to push it to stack a, and we repeat until stack b is empty.
 
-### Radix sort
+#### Radix sort
 
 This method is called for a disorder above 0.5.  
 Originally, this is a method that first sorts numbers digit by digit, starting by the smallest digit. While this works with the decimal base or any other base, we found that the binary base is more appropriate to make use of our two stacks. We proceed as such:
 1. As in the chunk sort, we assign an index to each element.
 2. A number n takes at most n bits to write, so we take the initial size of stack a - 1 as the maximum number of bits. We then introduce a variable called div initialized at 1. We can now identify bits of rank div (1-based) by taking the quotient of a number divided by div and then the rest of this quotient's divisio by 2.
 3. While div <= max
- - W call the function split a, which iterates on each element of stack a and pushes it to stack b if the bit of rank div is equal to 1.
+ - W call the function **split_a**, which iterates on each element of stack a and pushes it to stack b if the bit of rank div is equal to 1.
  - Div is multiplied by 2.
- - We call the function split b, which returns numbers to stack a if the next bit isn't one (sparing a useless back and force) or if we're looking at the final bit (the it must return to a either way).
+ - We call the function **split_b**, which returns numbers to stack a if the next bit isn't one (sparing a useless back and force) or if we're looking at the final bit (the it must return to a either way).
 
 When all bits have been sorted, the numbers will have been sorted in their entirety.
+
+## Instructions
+
+### Compilation
+
+While at the root of the repository, use the command "**make**"
+
+#### Make options
+
+- make clean : delete the output files.
+- make fclean : remove both the output files and the compiled library.
+- make re : Deletes the output files and compiled library before recompiling.
+- make bonus : Also compile the bonus tester made as a bonus
+
+### Usage
+
+	./push_swap [--options] arg1 arg2 arg3
+This function takes strings representing numbers as arguments. Any argument that cannot be converted to an integer will result in an error. It is possible to use a text file filled with numbers separated by spaces or newlines as an argument with the following syntax:  
+
+	./push_swap $(cat arg.txt)
+
+#### Options
+push_swap supports the following option flags:
+
+	--bench
+Displays the chaos and the detailed amount of operations used for the sorting, as well as "OK" if it succeeded or "KO" otherwise.
+
+**sorting method flags**
+
+	--simple
+	--medium
+	--complex
+These are used to manually select the method used for the sorting. If none of these flags are included, the default behavior is to select a method dependig on the complexity (see Description section).
